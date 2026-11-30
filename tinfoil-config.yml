@@ -88,7 +88,7 @@ containers:
     restart: always
     # 32 at once with 2 cores each is the ramp's ceiling (fount m4-cloud-runners.md
     # §5.2a), not a sizing: the caps overcommit memory on purpose, to find the knee.
-    command: ["serve", "--image", "sha256:979eecc442c52793e09342d338b7ec7e69bea4c47c2ec578596e0bc25ccda74a", "--max-jobs", "16", "--cpus", "2"]
+    command: ["serve", "--image", "sha256:2ec522fd618f62291375d3c88e16727130550e1fd6b982aa67092bb589a1954a", "--max-jobs", "16", "--cpus", "2"]
     volumes:
       - harness-blobs:/harness-blobs
       - sockets:/sockets
