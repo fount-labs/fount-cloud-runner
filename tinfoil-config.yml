@@ -57,7 +57,7 @@ containers:
       # only by the dev build (fount-broker internal/policy/endpoints_dev.go).
       - FOUNT_BROKER_PROXY: "https://dev-api.fount.sh"
       - FOUNT_BROKER_FOUNT_API: "https://dev-api.fount.sh"
-      - FOUNT_HARNESS_IMAGE: "ghcr.io/fount-labs/fount-runner@sha256:2ec522fd618f62291375d3c88e16727130550e1fd6b982aa67092bb589a1954a" # fount-app 067a1521
+      - FOUNT_HARNESS_IMAGE: "ghcr.io/fount-labs/fount-runner@sha256:a22ac345fec8a0ff69dfd18a75a0dd8ef520f29afdb1dc98aa2ae2fd1e12822e" # fount-app 5dab9e0a
       # Bare, so each container's --variable fills it (--name). A team's runner
       # is runner-dev-tm-<24 hex>, and the coordinator binds it to that team
       # when it links in. Unmeasured: a host that lies only sends a team's jobs
@@ -88,7 +88,7 @@ containers:
     restart: always
     # 32 at once with 2 cores each is the ramp's ceiling (fount m4-cloud-runners.md
     # §5.2a), not a sizing: the caps overcommit memory on purpose, to find the knee.
-    command: ["serve", "--image", "sha256:2ec522fd618f62291375d3c88e16727130550e1fd6b982aa67092bb589a1954a", "--max-jobs", "16", "--cpus", "2"]
+    command: ["serve", "--image", "sha256:a22ac345fec8a0ff69dfd18a75a0dd8ef520f29afdb1dc98aa2ae2fd1e12822e", "--max-jobs", "16", "--cpus", "2"]
     volumes:
       - harness-blobs:/harness-blobs
       - sockets:/sockets
