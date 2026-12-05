@@ -57,7 +57,7 @@ containers:
       # only by the dev build (fount-broker internal/policy/endpoints_dev.go).
       - FOUNT_BROKER_PROXY: "https://dev-api.fount.sh"
       - FOUNT_BROKER_FOUNT_API: "https://dev-api.fount.sh"
-      - FOUNT_HARNESS_IMAGE: "ghcr.io/fount-labs/fount-runner@sha256:3a8a2b0f79f0e949d15b34f03624d63d794aa8fb7ae6b688a62c4591b638e1dd" # fount-app 6f09c7be
+      - FOUNT_HARNESS_IMAGE: "ghcr.io/fount-labs/fount-runner@sha256:0cde68f67d05d30d819f40516b4b6412c33f7e716582af04ca2fe3978fbb5f9b" # fount-app c46c22b5
       # Bare, so each container's --variable fills it (--name). A team's runner
       # is runner-dev-tm-<24 hex>, and the coordinator binds it to that team
       # when it links in. Unmeasured: a host that lies only sends a team's jobs
