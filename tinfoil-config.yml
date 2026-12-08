@@ -41,7 +41,7 @@ networks:
 
 containers:
   - name: broker
-    image: "ghcr.io/fount-labs/fount-broker/broker-dev@sha256:3eed8a0a9580d4430b7df74b3cf0215da218966f18caed94c1b4ea296db7b8ef" # fount-broker v0.9.1, -tags dev
+    image: "ghcr.io/fount-labs/fount-broker/broker-dev@sha256:fb49fabeabf362fe236f35d452bb9774e3aff4fff239942bb4d59f67b534a22a" # fount-broker v0.10.0, -tags dev
     networks: [broker-out]
     keys: [fount-link]
     # The link sends this enclave's document; the coordinator checks it.
@@ -57,7 +57,7 @@ containers:
       # only by the dev build (fount-broker internal/policy/endpoints_dev.go).
       - FOUNT_BROKER_PROXY: "https://dev-api.fount.sh"
       - FOUNT_BROKER_FOUNT_API: "https://dev-api.fount.sh"
-      - FOUNT_HARNESS_IMAGE: "ghcr.io/fount-labs/fount-runner@sha256:5158e6ebb12122d6935b537f36115334692b3ece2f5279d85510c9ba51b59aa4" # fount-app eab7c300
+      - FOUNT_HARNESS_IMAGE: "ghcr.io/fount-labs/fount-runner@sha256:fdd6404d59c5cfd5949a80ad837ac0155a11a355749fc614a13518af58a7770c" # fount-app 45c60bc6
       # Bare, so each container's --variable fills it (--name). A team's runner
       # is runner-dev-tm-<24 hex>, and the coordinator binds it to that team
       # when it links in. Unmeasured: a host that lies only sends a team's jobs
@@ -80,7 +80,7 @@ containers:
       start_period: 1m
 
   - name: supervisor
-    image: "ghcr.io/fount-labs/fount-broker/supervisor@sha256:a922a7e71aec77738bdede8325da00fe0c6e8db2db264dbdc8b7b422c6949368" # fount-broker v0.8.0
+    image: "ghcr.io/fount-labs/fount-broker/supervisor@sha256:3bebe02a704907be98a619a4e1a2bfeb3b5ec4192118b4ddafbf7db180e3fea6" # fount-broker v0.10.0
     # runsc needs it (§5.1b). It has authority over the whole enclave,
     # including the broker's fount-link key, so its image is open and pinned.
     cvm_admin: true
@@ -88,7 +88,7 @@ containers:
     restart: always
     # 32 at once with 2 cores each is the ramp's ceiling (fount m4-cloud-runners.md
     # §5.2a), not a sizing: the caps overcommit memory on purpose, to find the knee.
-    command: ["serve", "--image", "sha256:5158e6ebb12122d6935b537f36115334692b3ece2f5279d85510c9ba51b59aa4", "--max-jobs", "16", "--cpus", "2"]
+    command: ["serve", "--image", "sha256:fdd6404d59c5cfd5949a80ad837ac0155a11a355749fc614a13518af58a7770c", "--max-jobs", "16", "--cpus", "2"]
     volumes:
       - harness-blobs:/harness-blobs
       - sockets:/sockets
